@@ -1,0 +1,11 @@
+# A copier dans wazuh-docker/single-node/ (fusionné automatiquement avec le compose Wazuh).
+# Monte en lecture seule le volume des logs de SupportDesk dans le manager (CONTRACT.md 6 et 8.1, décision D-01).
+# Si le volume n'existe pas encore : docker volume create sentinelx-app-logs
+services:
+  wazuh.manager:
+    volumes:
+      - sentinelx-app-logs:/var/log/sentinelx:ro
+
+volumes:
+  sentinelx-app-logs:
+    external: true

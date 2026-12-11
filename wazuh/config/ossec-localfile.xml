@@ -1,0 +1,11 @@
+<!--
+  Fragment à ajouter dans <ossec_config> de la configuration du manager Wazuh
+  (dans wazuh-docker, généralement single-node/config/wazuh_cluster/wazuh_manager.conf :
+  vérifier le chemin dans le docker-compose.yml de la version utilisée).
+  Puis : docker compose restart wazuh.manager
+  Chemin vu depuis le manager : voir wazuh/config/docker-compose.override.yml
+-->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/sentinelx/app.json</location>
+</localfile>

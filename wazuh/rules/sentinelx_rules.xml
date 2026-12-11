@@ -1,0 +1,298 @@
+<!--
+  SentinelX : règles de détection personnalisées (Wazuh 4.14.x)
+  Plages et niveaux : CONTRACT.md sections 11.2 et 11.3
+  Source des événements : logs JSON de SupportDesk (CONTRACT.md section 7),
+  lus par le décodeur JSON natif (decoded_as = json).
+
+  Plages : 100100-199 authentification | 100200-299 attaques web
+           100300-399 reconnaissance et scans | 100400-499 contrôle d'accès
+           100900-999 règles de test
+
+  Niveaux : 3 information | 5 faible | 7 moyen | 10 élevé | 12 critique
+
+  Version 3 (étape 3, validée dans wazuh-logtest le 05/11/2026) :
+  - règles racines filles de 86600 (règle native JSON qui capte nos logs) ;
+  - Wazuh n'émet qu'UNE alerte par événement : la première règle fille qui
+    correspond, dans l'ordre du fichier. L'ordre des règles est donc significatif ;
+  - 100402 : corrélation sur la rotation d'IP (section Authentification) ;
+  - 100302 : 404 provoquée par un scanner. Rejeu : wazuh/scripts/logtest-replay.py
+-->
+<group name="sentinelx,">
+
+  <!-- ========================= Authentification (100100-100199) ========================= -->
+
+  <!-- 100100 : échec d'authentification unitaire. Un login raté renvoie HTTP 302 : on se base sur event_type, jamais sur status_code. -->
+  <rule id="100100" level="7">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^auth_failure$</field>
+    <description>SentinelX: échec d'authentification depuis $(source_ip) ($(message))</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- 100102 : password spraying (évaluée AVANT 100101 : Wazuh retient la première règle fille qui correspond) = au moins 5 échecs en 120 s depuis la même source_ip, sur des comptes tous différents. -->
+  <rule id="100102" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <different_field>login_identifier</different_field>
+    <description>SentinelX: password spraying depuis $(source_ip) (5 comptes différents en 120 s)</description>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,sentinelx_bruteforce,</group>
+  </rule>
+
+  <!-- 100101 : brute force = au moins 5 échecs en 60 s depuis la même source_ip. -->
+  <rule id="100101" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>SentinelX: brute force d'authentification depuis $(source_ip) (5 échecs en 60 s)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,sentinelx_bruteforce,</group>
+  </rule>
+
+  <!--
+    100402 (v2) : rotation d'IP pendant une attaque d'authentification.
+    Décision prise avec le Dev (plan J3-J5) : la détection de la simple présence de
+    X-Forwarded-For est abandonnée (le script de trafic légitime l'utilise aussi pour
+    varier ses sources, ce qui aurait produit des faux positifs en continu).
+    Remplacée par une corrélation : le MÊME remote_addr (adresse socket réelle, non
+    falsifiable) produit 10 échecs d'authentification en 60 s, le dernier avec une
+    source_ip différente des précédents. C'est le signal d'un attaquant qui fait
+    tourner X-Forwarded-For pour échapper à 100101/100102 (bonus "fly under the radar").
+    Validée dans wazuh-logtest (05/11/2026). Seuil relevé de 3/120 s à 10/60 s :
+    sous Docker, remote_addr vaut la passerelle du bridge pour TOUS les clients, et
+    <different_field> compare seulement l'événement courant aux précédents (ce n'est
+    pas un décompte d'IP distinctes). Avec 3/120 s, une seule IP différente après un
+    brute force suffisait à déclencher. Placée après 100102 et 100101.
+  -->
+  <rule id="100402" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>remote_addr</same_field>
+    <different_field>source_ip</different_field>
+    <description>SentinelX: rotation d'IP pendant des échecs d'authentification depuis $(remote_addr) (contournement probable de 100101/100102)</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1090</id>
+    </mitre>
+    <group>authentication_failures,sentinelx_bruteforce,evasion,</group>
+  </rule>
+
+  <!-- 100110 : base silencieuse (niveau 0), parent de 100103. -->
+  <rule id="100110" level="0">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^auth_success$</field>
+    <description>SentinelX: authentification réussie (règle de base, aucune alerte)</description>
+    <group>authentication_success,</group>
+  </rule>
+
+  <!-- 100103 : connexion réussie après brute force ou spraying détecté pour la même source_ip (fenêtre de 5 minutes). -->
+  <rule id="100103" level="12" timeframe="300">
+    <if_sid>100110</if_sid>
+    <if_matched_group>sentinelx_bruteforce</if_matched_group>
+    <same_field>source_ip</same_field>
+    <description>SentinelX: connexion réussie après brute force depuis $(source_ip) (compte probablement compromis)</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,sentinelx_compromise,</group>
+  </rule>
+
+  <!-- ========================= Attaques web (100200-100299) ========================= -->
+
+  <!-- 100200 : motif d'injection SQL dans les paramètres d'URL (champ query, déjà décodé de l'URL-encoding). -->
+  <rule id="100200" level="10">
+    <if_sid>86600</if_sid>
+    <field name="query" type="pcre2">(?i)(\bunion\b[\s/*+]+(all[\s/*+]+)?select\b|'\s*or\s*'?\d+'?\s*=\s*'?\d|'\s*or\s*'|\bor\b\s+\d+\s*=\s*\d+|'\s*(--|/\*)|;\s*(drop|delete|insert|update|alter)\s|\bsleep\s*\(|\bbenchmark\s*\(|information_schema|sqlite_master|\bwaitfor\s+delay\b)</field>
+    <description>SentinelX: motif d'injection SQL dans les paramètres d'URL ($(endpoint)) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,sql_injection,attack,</group>
+  </rule>
+
+  <!-- 100201 : même motif dans le corps de la requête (par exemple la recherche de tickets). -->
+  <rule id="100201" level="10">
+    <if_sid>86600</if_sid>
+    <field name="body" type="pcre2">(?i)(\bunion\b[\s/*+]+(all[\s/*+]+)?select\b|'\s*or\s*'?\d+'?\s*=\s*'?\d|'\s*or\s*'|\bor\b\s+\d+\s*=\s*\d+|'\s*(--|/\*)|;\s*(drop|delete|insert|update|alter)\s|\bsleep\s*\(|\bbenchmark\s*\(|information_schema|sqlite_master|\bwaitfor\s+delay\b)</field>
+    <description>SentinelX: motif d'injection SQL dans le corps de la requête ($(endpoint)) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,sql_injection,attack,</group>
+  </rule>
+
+  <!-- 100202 : erreur serveur dont le message est une erreur SQL (injection ratée ou requête malformée). -->
+  <rule id="100202" level="10">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^server_error$</field>
+    <field name="message" type="pcre2">(?i)(unrecognized token|syntax error|SQLITE_\w+|no such (column|table|function)|unterminated|incomplete input|ambiguous column|misuse of)</field>
+    <description>SentinelX: erreur SQL côté serveur provoquée depuis $(source_ip) ($(endpoint))</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,sql_injection,attack,</group>
+  </rule>
+
+  <!-- 100210 : traversée de chemin dans les paramètres (forme décodée : ../ ou ..\ ou fichiers système connus). -->
+  <rule id="100210" level="10">
+    <if_sid>86600</if_sid>
+    <field name="query" type="pcre2">(?i)(\.\.[/\\]|%2e%2e|\.\.%2f|\.\.%5c|etc/passwd|etc/shadow|win\.ini|boot\.ini)</field>
+    <description>SentinelX: tentative de traversée de chemin ($(endpoint)) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,path_traversal,attack,</group>
+  </rule>
+
+  <!--
+    100211 : traversée de chemin dans l'URL brute (formes encodées utilisées pour l'évasion).
+    A VALIDER avec wazuh-logtest : "url" fait partie des champs statiques de Wazuh. Si ce champ
+    n'est pas accessible avec <field name="url">, utiliser <url type="pcre2">...</url>
+    ou demander un renommage du champ au Dev par une PR sur CONTRACT.md.
+  -->
+  <rule id="100211" level="10">
+    <if_sid>86600</if_sid>
+    <url type="pcre2">(?i)(\.\.[/\\]|%2e%2e|\.\.%2f|\.\.%5c|%252e)</url>
+    <description>SentinelX: traversée de chemin (URL brute) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,path_traversal,attack,</group>
+  </rule>
+
+  <!-- 100220 : XSS dans le corps (commentaires de tickets, nom d'affichage du profil).
+       Chevrons écrits \x3c / \x3e (codes hexadécimaux PCRE2) : le lecteur XML de Wazuh ne décode pas &lt; dans les regex. -->
+  <rule id="100220" level="8">
+    <if_sid>86600</if_sid>
+    <field name="body" type="pcre2">(?i)(\x3c\s*script|\x3c\s*(img|svg|iframe|body|input|details)\b[^\x3e]*\bon\w+\s*=|javascript:|\bon(error|load|click|mouseover)\s*=)</field>
+    <description>SentinelX: tentative de XSS dans le corps de la requête ($(endpoint)) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,xss,attack,</group>
+  </rule>
+
+  <!-- ========================= Reconnaissance et scans (100300-100399) ========================= -->
+
+  <!-- 100310 : ressource introuvable (404). Parente de 100302 (404 d'un scanner). Comptée par 100301. -->
+  <rule id="100310" level="5">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^not_found$</field>
+    <description>SentinelX: ressource introuvable ($(endpoint)) depuis $(source_ip)</description>
+    <group>web,recon,</group>
+  </rule>
+
+  <!-- 100301 : énumération de chemins = au moins 10 not_found (100310) en 30 s depuis la même source_ip. -->
+  <rule id="100301" level="10" frequency="10" timeframe="30">
+    <if_matched_sid>100310</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>SentinelX: énumération de chemins depuis $(source_ip) (10 not_found en 30 s)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web,recon,attack,</group>
+  </rule>
+
+  <!-- 100302 : 404 provoquée par un outil de scan identifié (fille de 100310, garde le niveau 8 de 100300). -->
+  <rule id="100302" level="8">
+    <if_sid>100310</if_sid>
+    <field name="user_agent" type="pcre2">(?i)(gobuster|nikto|sqlmap|ffuf|fuzz faster u fool|wfuzz|dirbuster|dirb\b|nmap|masscan|acunetix|nessus|feroxbuster|zgrab|nuclei)</field>
+    <description>SentinelX: ressource introuvable ($(endpoint)) demandée par un outil de scan depuis $(source_ip)</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>web,recon,attack,</group>
+  </rule>
+
+  <!-- 100303 : énumération par un outil de scan identifié = au moins 10 404 classées 100302 en 30 s, même source_ip.
+       Règle distincte de 100301 : if_matched_sid ne compte que l'alerte finale de chaque événement,
+       et un groupe commun (if_matched_group) n'est pas évalué sous 100310 (vérifié dans wazuh-logtest). -->
+  <rule id="100303" level="10" frequency="10" timeframe="30">
+    <if_matched_sid>100302</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>SentinelX: énumération de chemins par un outil de scan depuis $(source_ip) (10 not_found en 30 s)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web,recon,attack,</group>
+  </rule>
+
+  <!-- 100300 : User-Agent d'un outil de scan ou d'attaque connu, hors 404 (les 404 d'un scanner sont
+       classées 100302 sous 100310 : à niveau égal ou supérieur Wazuh teste 100300 en premier, d'où l'exclusion). -->
+  <rule id="100300" level="8">
+    <if_sid>86600</if_sid>
+    <field name="event_type" negate="yes">^not_found$</field>
+    <field name="user_agent" type="pcre2">(?i)(gobuster|nikto|sqlmap|ffuf|fuzz faster u fool|wfuzz|dirbuster|dirb\b|nmap|masscan|acunetix|nessus|feroxbuster|zgrab|nuclei)</field>
+    <description>SentinelX: outil de scan ou d'attaque détecté dans le User-Agent depuis $(source_ip)</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>web,recon,attack,</group>
+  </rule>
+
+  <!-- ========================= Contrôle d'accès (100400-100499) ========================= -->
+
+  <!-- 100400 : export d'un ticket qui n'appartient pas au demandeur (IDOR). Le champ is_owner est calculé par l'application. -->
+  <rule id="100400" level="7">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^ticket_export$</field>
+    <field name="is_owner">^false$</field>
+    <description>SentinelX: export du ticket $(resource_id) d'un autre utilisateur par $(dstuser) depuis $(source_ip) (IDOR)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,access_control,attack,</group>
+  </rule>
+
+  <!-- 100403 : exports de tickets d'autrui en rafale (au moins 5 en 60 s depuis la même source_ip) = exfiltration. -->
+  <rule id="100403" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100400</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>SentinelX: exports en rafale de tickets d'autrui depuis $(source_ip) (exfiltration probable)</description>
+    <mitre>
+      <id>T1119</id>
+    </mitre>
+    <group>web,access_control,attack,</group>
+  </rule>
+
+  <!-- 100401 : requête serveur forgée (SSRF) : l'administration est invitée à récupérer une cible interne. -->
+  <rule id="100401" level="10">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^admin_fetch$</field>
+    <field name="body" type="pcre2">(?i)(https?://\[?(127\.\d+\.\d+\.\d+|localhost|0\.0\.0\.0|::1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|169\.254\.\d+\.\d+|prometheus|grafana|supportdesk|wazuh[\w.-]*)|\b(file|gopher|dict|ftp|ldap):/)</field>
+    <description>SentinelX: SSRF probable, requête serveur vers une cible interne par $(dstuser) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,ssrf,attack,</group>
+  </rule>
+
+  <!-- 100404 : accès refusé (403) à une route d'administration par un non-administrateur. -->
+  <rule id="100404" level="5">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^access_denied$</field>
+    <description>SentinelX: accès refusé ($(endpoint)) pour $(dstuser) depuis $(source_ip)</description>
+    <group>web,access_control,</group>
+  </rule>
+
+  <!-- ========================= Règle de test (100900-100999) ========================= -->
+
+  <!--
+    100900 : dry-run. A décommenter temporairement pour vérifier que N'IMPORTE QUEL événement
+    SupportDesk produit une alerte, puis à recommenter (elle alerterait sur chaque requête).
+  -->
+  <!--
+  <rule id="100900" level="3">
+    <if_sid>86600</if_sid>
+    <field name="service">^supportdesk$</field>
+    <description>SentinelX (dry-run): événement SupportDesk reçu ($(event_type))</description>
+  </rule>
+  -->
+
+</group>

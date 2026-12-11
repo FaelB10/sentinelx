@@ -1,0 +1,37 @@
+{
+  "window_start": "2026-11-01T21:37:16",
+  "window_end": "2026-11-01T22:07:52",
+  "traffic_version": "1.0.0",
+  "traffic_requests": 9010,
+  "traffic_rate": 5.001,
+  "traffic_unexpected": 0,
+  "traffic_network_errors": 0,
+  "app_events_in_window": 9010,
+  "app_events_by_type": {
+    "auth_success": 207,
+    "dashboard_view": 1805,
+    "ticket_list": 1918,
+    "kb_view": 545,
+    "kb_list": 412,
+    "ticket_export": 298,
+    "profile_view": 567,
+    "ticket_search": 837,
+    "profile_update": 181,
+    "ticket_view": 1806,
+    "ticket_comment": 189,
+    "admin_view": 48,
+    "logout": 197
+  },
+  "app_events_by_level": {
+    "INFO": 9010
+  },
+  "wazuh_alerts_total": 0,
+  "wazuh_alerts_supportdesk": 0,
+  "wazuh_alerts_by_rule": {},
+  "other_alerts_by_rule": {},
+  "wall_clock_s": 1836,
+  "wazuh_events_received": 9051,
+  "wazuh_events_dropped": 0,
+  "window_valid": true,
+  "alerts_per_1000_requests": 0.0
+}

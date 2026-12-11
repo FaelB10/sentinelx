@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "user_agent": "SentinelX-Traffic/1.0",
+  "params": {
+    "target": "http://supportdesk:3000",
+    "users": 10,
+    "rate": 5,
+    "duration": 1800,
+    "seed": 42
+  },
+  "source_ips": [
+    "198.51.100.21",
+    "198.51.100.22",
+    "198.51.100.23",
+    "198.51.100.24",
+    "198.51.100.25",
+    "198.51.100.26",
+    "198.51.100.27",
+    "198.51.100.28",
+    "198.51.100.29",
+    "198.51.100.30"
+  ],
+  "started_at": "2026-11-01T21:37:18.233Z",
+  "ended_at": "2026-11-01T22:07:20.036Z",
+  "achieved_rate": 5.001,
+  "requests": 9010,
+  "logins": 207,
+  "logouts": 197,
+  "sessionLost": 0,
+  "networkErrors": 0,
+  "byAction": {
+    "ticket_view": 1625,
+    "kb_view": 545,
+    "kb_list": 412,
+    "ticket_export_own": 388,
+    "dashboard": 1460,
+    "profile_view": 386,
+    "ticket_search": 837,
+    "profile_update": 181,
+    "ticket_list": 1703,
+    "ticket_comment_own": 237,
+    "admin_view": 48
+  },
+  "byStatus": {
+    "200": 8236,
+    "302": 774
+  },
+  "unexpected": [],
+  "outages": []
+}

@@ -1,0 +1,243 @@
+name: sentinelx
+
+services:
+  supportdesk:
+    build: ./app
+    image: sentinelx/supportdesk:v1
+    container_name: supportdesk
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      SESSION_SECRET: ${SESSION_SECRET:-dev-secret-change-in-prod}
+      LOG_FILE: /var/log/app/app.json
+      LOG_MAX_FIELD_LENGTH: ${LOG_MAX_FIELD_LENGTH:-2048}
+      TZ: UTC
+    volumes:
+      - sentinelx-app-logs:/var/log/app
+    networks:
+      - sentinelx-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    ports:
+      - "9090:9090"
+    environment:
+      TZ: UTC
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus-data:/prometheus
+    networks:
+      - sentinelx-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+    depends_on:
+      supportdesk:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-change-me}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      TZ: UTC
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks:
+      - sentinelx-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      retries: 3
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    restart: unless-stopped
+
+  wazuh.certs:
+    image: wazuh/wazuh-certs-generator:0.0.4
+    container_name: wazuh-certs
+    entrypoint: ["/bin/bash", "-c", "if [ ! -f /certificates/root-ca.pem ]; then /entrypoint.sh || exit 1; else echo 'Certificates already present'; fi; chmod 755 /certificates"]
+    environment:
+      CERT_TOOL_VERSION: "4.14"
+    volumes:
+      - wazuh-certs:/certificates
+      - ./wazuh/config/certs.yml:/config/certs.yml:ro
+    networks:
+      - wazuh-net
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.14.8
+    container_name: wazuh-indexer
+    hostname: wazuh.indexer
+    ports:
+      - "9200:9200"
+    environment:
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - ./wazuh/config/indexer/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
+      - ./wazuh/config/indexer/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+      - { type: volume, source: wazuh-certs, target: /usr/share/wazuh-indexer/config/certs, read_only: true, volume: { nocopy: true } }
+    networks:
+      - wazuh-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk -u admin:${INDEXER_PASSWORD:-SecretPassword} https://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 20
+    depends_on:
+      wazuh.certs:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.14.8
+    container_name: wazuh-manager
+    hostname: wazuh.manager
+    ports:
+      - "1514:1514"
+      - "1515:1515"
+      - "55000:55000"
+    environment:
+      INDEXER_URL: https://wazuh.indexer:9200
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${INDEXER_PASSWORD:-SecretPassword}
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/wazuh/root-ca-manager.pem
+      SSL_CERTIFICATE: /etc/ssl/wazuh/wazuh.manager.pem
+      SSL_KEY: /etc/ssl/wazuh/wazuh.manager-key.pem
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD:-MyS3cr37P450r.*-}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
+    volumes:
+      - wazuh_api_configuration:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_logs:/var/ossec/logs
+      - wazuh_queue:/var/ossec/queue
+      - wazuh_var_multigroups:/var/ossec/var/multigroups
+      - wazuh_integrations:/var/ossec/integrations
+      - wazuh_active_response:/var/ossec/active-response/bin
+      - wazuh_agentless:/var/ossec/agentless
+      - wazuh_wodles:/var/ossec/wodles
+      - filebeat_etc:/etc/filebeat
+      - filebeat_var:/var/lib/filebeat
+      - ./wazuh/config/wazuh_manager.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - ./wazuh/rules/sentinelx_rules.xml:/var/ossec/etc/rules/sentinelx_rules.xml:ro
+      - sentinelx-app-logs:/var/log/sentinelx:ro
+      - { type: volume, source: wazuh-certs, target: /etc/ssl/wazuh, read_only: true, volume: { nocopy: true } }
+    networks:
+      - wazuh-net
+    healthcheck:
+      test: ["CMD-SHELL", "/var/ossec/bin/wazuh-control status | grep -q 'wazuh-analysisd is running' && /var/ossec/bin/wazuh-control status | grep -q 'wazuh-logcollector is running'"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 20
+    depends_on:
+      wazuh.indexer:
+        condition: service_healthy
+      supportdesk:
+        condition: service_started
+    restart: unless-stopped
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.14.8
+    container_name: wazuh-dashboard
+    hostname: wazuh.dashboard
+    ports:
+      - "443:5601"
+    environment:
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${INDEXER_PASSWORD:-SecretPassword}
+      WAZUH_API_URL: https://wazuh.manager
+      DASHBOARD_USERNAME: kibanaserver
+      DASHBOARD_PASSWORD: kibanaserver
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD:-MyS3cr37P450r.*-}
+    volumes:
+      - ./wazuh/config/dashboard/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+      - ./wazuh/config/dashboard/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+      - { type: volume, source: wazuh-certs, target: /usr/share/wazuh-dashboard/certs, read_only: true, volume: { nocopy: true } }
+    networks:
+      - wazuh-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk -o /dev/null -w '%{http_code}' https://localhost:5601/app/login | grep -qE '^(200|302)$'"]
+      interval: 15s
+      timeout: 10s
+      start_period: 90s
+      retries: 20
+    depends_on:
+      wazuh.indexer:
+        condition: service_healthy
+      wazuh.manager:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sentinelx-app-logs:
+    name: sentinelx-app-logs
+  prometheus-data:
+  grafana-data:
+  wazuh-certs:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+
+networks:
+  sentinelx-net:
+    name: sentinelx-net
+  wazuh-net:
+    name: wazuh-net

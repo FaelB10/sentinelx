@@ -1,0 +1,8 @@
+wazuh-docker/
+node_modules/
+.env
+app/logs/
+*.db
+coverage/
+resources/
+student_resources_SentinelX.zip

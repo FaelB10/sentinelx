@@ -1,0 +1,45 @@
+groups:
+  - name: supportdesk-slo-recording
+    interval: 15s
+    rules:
+      - record: supportdesk:requests:rate5m
+        expr: sum(rate(supportdesk_http_requests_total[5m]))
+      - record: supportdesk:requests_5xx:rate5m
+        expr: sum(rate(supportdesk_http_requests_total{status_code=~"5.."}[5m])) or vector(0)
+      - record: supportdesk:availability:ratio_rate5m
+        expr: 1 - (supportdesk:requests_5xx:rate5m / clamp_min(supportdesk:requests:rate5m, 1e-9))
+      - record: supportdesk:availability:ratio_rate1h
+        expr: 1 - ((sum(rate(supportdesk_http_requests_total{status_code=~"5.."}[1h])) or vector(0)) / clamp_min(sum(rate(supportdesk_http_requests_total[1h])), 1e-9))
+      - record: supportdesk:latency_under_250ms:ratio_rate5m
+        expr: sum(rate(supportdesk_http_request_duration_seconds_bucket{le="0.25"}[5m])) / clamp_min(sum(rate(supportdesk_http_request_duration_seconds_count[5m])), 1e-9)
+      - record: supportdesk:latency_under_250ms:ratio_rate1h
+        expr: sum(rate(supportdesk_http_request_duration_seconds_bucket{le="0.25"}[1h])) / clamp_min(sum(rate(supportdesk_http_request_duration_seconds_count[1h])), 1e-9)
+      - record: supportdesk:availability:error_budget_remaining_1h
+        expr: 1 - ((1 - supportdesk:availability:ratio_rate1h) / (1 - 0.995))
+      - record: supportdesk:latency:error_budget_remaining_1h
+        expr: 1 - ((1 - supportdesk:latency_under_250ms:ratio_rate1h) / (1 - 0.95))
+      - record: supportdesk:availability:burn_rate5m
+        expr: (1 - supportdesk:availability:ratio_rate5m) / (1 - 0.995)
+      - record: supportdesk:availability:burn_rate1h
+        expr: (1 - supportdesk:availability:ratio_rate1h) / (1 - 0.995)
+
+  - name: supportdesk-slo-alerts
+    rules:
+      - alert: SupportDeskAvailabilityBudgetFastBurn
+        expr: supportdesk:availability:burn_rate5m > 14.4 and supportdesk:availability:burn_rate1h > 14.4
+        for: 1m
+        labels:
+          severity: critical
+          slo: availability
+        annotations:
+          summary: SupportDesk consomme son budget d'erreur de disponibilité 14 fois trop vite
+          description: "Taux de 5xx sur 5 min : {{ $value | humanize }} fois le taux autorisé par le SLO de 99,5 %."
+      - alert: SupportDeskLatencyBudgetExhausted
+        expr: supportdesk:latency:error_budget_remaining_1h < 0
+        for: 5m
+        labels:
+          severity: warning
+          slo: latency
+        annotations:
+          summary: SupportDesk a épuisé son budget de latence sur la dernière heure
+          description: "Moins de 95 % des requêtes servies en moins de 250 ms sur 1 h."

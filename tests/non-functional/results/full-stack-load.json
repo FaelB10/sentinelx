@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-01T22:08:18Z",
+  "target_rate": 100,
+  "duration_s": 180,
+  "traffic": {"requests":15053,"achieved_rate":83.58,"unexpected":0,"network_errors":0},
+  "app_log_lines": 15053,
+  "wazuh_events_received": 15054,
+  "wazuh_events_dropped": 0,
+  "supportdesk_alerts": 0,
+  "prometheus_scrape_checks": 12,
+  "prometheus_scrape_failures": 0
+}

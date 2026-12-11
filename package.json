@@ -1,0 +1,14 @@
+{
+  "name": "sentinelx",
+  "private": true,
+  "description": "SentinelX: observability and detection for SupportDesk",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"tests/functional/*.test.js\"",
+    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=app/** --test-coverage-exclude=app/node_modules/** \"tests/functional/*.test.js\"",
+    "test:perf": "node tests/non-functional/performance.js",
+    "test:availability": "bash tests/non-functional/availability.sh",
+    "traffic": "node tests/traffic/traffic.js",
+    "dry-run": "bash scripts/dry-run.sh",
+    "test:load": "bash tests/non-functional/full-stack-load.sh"
+  }
+}

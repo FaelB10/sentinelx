@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "user_agent": "SentinelX-Traffic/1.0",
+  "params": {
+    "target": "http://supportdesk:3000",
+    "users": 10,
+    "rate": 5,
+    "duration": 150,
+    "seed": 42
+  },
+  "source_ips": [
+    "198.51.100.21",
+    "198.51.100.22",
+    "198.51.100.23",
+    "198.51.100.24",
+    "198.51.100.25",
+    "198.51.100.26",
+    "198.51.100.27",
+    "198.51.100.28",
+    "198.51.100.29",
+    "198.51.100.30"
+  ],
+  "started_at": "2026-10-29T16:18:12.468Z",
+  "ended_at": "2026-10-29T16:20:44.275Z",
+  "achieved_rate": 5.006,
+  "requests": 760,
+  "logins": 32,
+  "logouts": 2,
+  "sessionLost": 8,
+  "networkErrors": 12,
+  "byAction": {
+    "ticket_view": 126,
+    "kb_view": 32,
+    "kb_list": 46,
+    "ticket_export_own": 29,
+    "dashboard": 110,
+    "profile_view": 33,
+    "ticket_search": 60,
+    "profile_update": 17,
+    "ticket_list": 147,
+    "ticket_comment_own": 23,
+    "admin_view": 4
+  },
+  "byStatus": {
+    "200": 671,
+    "302": 77
+  },
+  "unexpected": [],
+  "outages": [
+    {
+      "start": "2026-10-29T16:18:43.312Z",
+      "recovered": "2026-10-29T16:18:43.881Z"
+    },
+    {
+      "start": "2026-10-29T16:19:15.298Z",
+      "recovered": "2026-10-29T16:19:16.884Z"
+    }
+  ]
+}

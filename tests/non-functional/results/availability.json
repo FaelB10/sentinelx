@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-29T16:20:47Z",
+  "cold_start_s": { "app_responds": 7.5, "app_healthy": 7.7, "grafana": 8.6, "first_prometheus_scrape": 8.6 },
+  "restart_downtime_s": 0.9,
+  "recreate_downtime_s": 3.0,
+  "log_lines_before_disruptions": 954,
+  "log_lines_after_disruptions": 1549,
+  "logs_persisted": true,
+  "prometheus_scraping_after": "ok",
+  "traffic": {"requests":760,"achieved_rate":5.006,"unexpected":0,"network_errors":12,"session_lost":8,"outages":2,"all_recovered":true}
+}

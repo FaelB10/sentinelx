@@ -1,0 +1,1623 @@
+[
+ {
+  "scenario": "RB-01",
+  "source_ip": "203.0.113.11",
+  "user_agent": "SentinelX-RB01/1.0",
+  "t_debut": "2026-11-05T10:06:42.222Z",
+  "t_debut_hote": "2026-11-05T10:06:42.279Z",
+  "t_fin_hote": "2026-11-05T10:06:52.458Z",
+  "decalage_horloge_vm_hote_s": -0.057,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:06:42.222Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "1c33250e-e521-4785-8152-c6791434e788"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:43.291Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "f3c1e3e4-4ffe-4830-9c73-c371e1246af1"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:44.352Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "8458f547-1f48-4e4f-b241-47408c2ddff0"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:45.418Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "70d273b0-01ab-42e5-9863-ecbe98bf8389"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:46.474Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "ed10c801-95a0-40f4-a2e4-5558b451412d"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:47.548Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "e2cd3feb-b809-4a74-abba-693b62643e30"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:48.612Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "eeb867a0-7aa4-410c-8ba3-3c2cfd159ea5"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:49.668Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "89cd6f16-0fd9-410e-9968-1590b600536b"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:50.734Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "a65a9ce3-ee13-4392-bb19-265bf5d1bd76"
+   },
+   {
+    "timestamp": "2026-11-05T10:06:51.805Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "b0148c39-9f00-4914-bafc-460e20e69964"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:06:42.279Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:43.305Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:44.326Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:45.340Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:46.358Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:47.367Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:48.393Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:49.409Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:50.417Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:06:51.435Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   }
+  ],
+  "expected": [
+   "100100",
+   "100101"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "1c33250e-e521-4785-8152-c6791434e788",
+    "t_log": "2026-11-05T10:06:42.222Z",
+    "t_alerte": "2026-11-05T10:06:42.249+0000",
+    "detection_latency_s": 0.027,
+    "dwell_time_s": 0.027
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "f3c1e3e4-4ffe-4830-9c73-c371e1246af1",
+    "t_log": "2026-11-05T10:06:43.291Z",
+    "t_alerte": "2026-11-05T10:06:43.380+0000",
+    "detection_latency_s": 0.089,
+    "dwell_time_s": 1.158
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "8458f547-1f48-4e4f-b241-47408c2ddff0",
+    "t_log": "2026-11-05T10:06:44.352Z",
+    "t_alerte": "2026-11-05T10:06:45.290+0000",
+    "detection_latency_s": 0.938,
+    "dwell_time_s": 3.068
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "70d273b0-01ab-42e5-9863-ecbe98bf8389",
+    "t_log": "2026-11-05T10:06:45.418Z",
+    "t_alerte": "2026-11-05T10:06:45.656+0000",
+    "detection_latency_s": 0.238,
+    "dwell_time_s": 3.434
+   },
+   {
+    "rule": "100101",
+    "level": 10,
+    "description": "SentinelX: brute force d'authentification depuis 203.0.113.11 (5 échecs en 60 s)",
+    "endpoint": "/login",
+    "request_id": "ed10c801-95a0-40f4-a2e4-5558b451412d",
+    "t_log": "2026-11-05T10:06:46.474Z",
+    "t_alerte": "2026-11-05T10:06:47.291+0000",
+    "detection_latency_s": 0.817,
+    "dwell_time_s": 5.069
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "e2cd3feb-b809-4a74-abba-693b62643e30",
+    "t_log": "2026-11-05T10:06:47.548Z",
+    "t_alerte": "2026-11-05T10:06:47.660+0000",
+    "detection_latency_s": 0.112,
+    "dwell_time_s": 5.438
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "eeb867a0-7aa4-410c-8ba3-3c2cfd159ea5",
+    "t_log": "2026-11-05T10:06:48.612Z",
+    "t_alerte": "2026-11-05T10:06:49.305+0000",
+    "detection_latency_s": 0.693,
+    "dwell_time_s": 7.083
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "89cd6f16-0fd9-410e-9968-1590b600536b",
+    "t_log": "2026-11-05T10:06:49.668Z",
+    "t_alerte": "2026-11-05T10:06:50.254+0000",
+    "detection_latency_s": 0.586,
+    "dwell_time_s": 8.032
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.11 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "a65a9ce3-ee13-4392-bb19-265bf5d1bd76",
+    "t_log": "2026-11-05T10:06:50.734Z",
+    "t_alerte": "2026-11-05T10:06:51.305+0000",
+    "detection_latency_s": 0.571,
+    "dwell_time_s": 9.083
+   },
+   {
+    "rule": "100101",
+    "level": 10,
+    "description": "SentinelX: brute force d'authentification depuis 203.0.113.11 (5 échecs en 60 s)",
+    "endpoint": "/login",
+    "request_id": "b0148c39-9f00-4914-bafc-460e20e69964",
+    "t_log": "2026-11-05T10:06:51.805Z",
+    "t_alerte": "2026-11-05T10:06:52.254+0000",
+    "detection_latency_s": 0.449,
+    "dwell_time_s": 10.032
+   }
+  ],
+  "first_alert_by_rule": {
+   "100100": {
+    "t_alerte": "2026-11-05T10:06:42.249+0000",
+    "dwell_time_s": 0.027,
+    "detection_latency_s": 0.027
+   },
+   "100101": {
+    "t_alerte": "2026-11-05T10:06:47.291+0000",
+    "dwell_time_s": 5.069,
+    "detection_latency_s": 0.817
+   }
+  },
+  "auth": true
+ },
+ {
+  "scenario": "RB-02",
+  "source_ip": "203.0.113.12",
+  "user_agent": "SentinelX-RB02/1.0",
+  "t_debut": "2026-11-05T10:07:06.969Z",
+  "t_debut_hote": "2026-11-05T10:07:07.226Z",
+  "t_fin_hote": "2026-11-05T10:07:07.291Z",
+  "decalage_horloge_vm_hote_s": -0.257,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:07:06.969Z",
+    "event_type": "auth_success",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "88ea21ba-a56c-4f62-8fa7-d1badfc1ec5a"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:06.998Z",
+    "event_type": "ticket_list",
+    "endpoint": "/tickets",
+    "status_code": 200,
+    "request_id": "84357513-5279-4a95-b4a0-135bf5beaabe"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:07.005Z",
+    "event_type": "server_error",
+    "endpoint": "/tickets",
+    "status_code": 500,
+    "request_id": "9f1fead1-01b5-4ffa-993f-b35d1c8e8a2f"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:07.010Z",
+    "event_type": "ticket_search",
+    "endpoint": "/tickets/search",
+    "status_code": 200,
+    "request_id": "1b3f4eec-0a45-421f-b8c6-04a821d72579"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:07.032Z",
+    "event_type": "server_error",
+    "endpoint": "/tickets",
+    "status_code": 500,
+    "request_id": "9f3c338d-60f1-4d22-b3a1-5c181ed426ac"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:07:07.226Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:07:07.232Z",
+    "method": "GET",
+    "path": "/tickets?status=open%27%20OR%20%271%27%3D%271",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:07.260Z",
+    "method": "GET",
+    "path": "/tickets?status=x%27%20UNION%20SELECT%201%2C2%2C3%2C4%2C5%2C6%2C7%2C8--",
+    "status": 500
+   },
+   {
+    "t": "2026-11-05T10:07:07.266Z",
+    "method": "POST",
+    "path": "/tickets/search",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:07.271Z",
+    "method": "GET",
+    "path": "/tickets?status=%27",
+    "status": 500
+   }
+  ],
+  "expected": [
+   "100200",
+   "100201",
+   "100202"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100200",
+    "level": 10,
+    "description": "SentinelX: motif d'injection SQL dans les paramètres d'URL (/tickets) depuis 203.0.113.12",
+    "endpoint": "/tickets",
+    "request_id": "84357513-5279-4a95-b4a0-135bf5beaabe",
+    "t_log": "2026-11-05T10:07:06.998Z",
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "detection_latency_s": 0.976,
+    "dwell_time_s": 1.005
+   },
+   {
+    "rule": "100200",
+    "level": 10,
+    "description": "SentinelX: motif d'injection SQL dans les paramètres d'URL (/tickets) depuis 203.0.113.12",
+    "endpoint": "/tickets",
+    "request_id": "9f1fead1-01b5-4ffa-993f-b35d1c8e8a2f",
+    "t_log": "2026-11-05T10:07:07.005Z",
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "detection_latency_s": 0.969,
+    "dwell_time_s": 1.005
+   },
+   {
+    "rule": "100201",
+    "level": 10,
+    "description": "SentinelX: motif d'injection SQL dans le corps de la requête (/tickets/search) depuis 203.0.113.12",
+    "endpoint": "/tickets/search",
+    "request_id": "1b3f4eec-0a45-421f-b8c6-04a821d72579",
+    "t_log": "2026-11-05T10:07:07.010Z",
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "detection_latency_s": 0.964,
+    "dwell_time_s": 1.005
+   },
+   {
+    "rule": "100202",
+    "level": 10,
+    "description": "SentinelX: erreur SQL côté serveur provoquée depuis 203.0.113.12 (/tickets)",
+    "endpoint": "/tickets",
+    "request_id": "9f3c338d-60f1-4d22-b3a1-5c181ed426ac",
+    "t_log": "2026-11-05T10:07:07.032Z",
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "detection_latency_s": 0.942,
+    "dwell_time_s": 1.005
+   }
+  ],
+  "first_alert_by_rule": {
+   "100200": {
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "dwell_time_s": 1.005,
+    "detection_latency_s": 0.976
+   },
+   "100201": {
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "dwell_time_s": 1.005,
+    "detection_latency_s": 0.964
+   },
+   "100202": {
+    "t_alerte": "2026-11-05T10:07:07.974+0000",
+    "dwell_time_s": 1.005,
+    "detection_latency_s": 0.942
+   }
+  },
+  "auth": false
+ },
+ {
+  "scenario": "RB-03",
+  "source_ip": "203.0.113.13",
+  "user_agent": "SentinelX-RB03/1.0",
+  "t_debut": "2026-11-05T10:07:29.804Z",
+  "t_debut_hote": "2026-11-05T10:07:30.306Z",
+  "t_fin_hote": "2026-11-05T10:07:30.495Z",
+  "decalage_horloge_vm_hote_s": -0.502,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:07:29.804Z",
+    "event_type": "auth_success",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "22db09ab-c5ae-4c8b-92de-6c98dab79351"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.820Z",
+    "event_type": "kb_view",
+    "endpoint": "/kb/view",
+    "status_code": 200,
+    "request_id": "cdd403e9-367c-4473-971e-8fdf8a73266a"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.836Z",
+    "event_type": "kb_view",
+    "endpoint": "/kb/view",
+    "status_code": 200,
+    "request_id": "16489805-2a2b-4447-ba66-f2491c3deeb9"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.852Z",
+    "event_type": "not_found",
+    "endpoint": "/admin.php",
+    "status_code": 404,
+    "request_id": "12b09895-d032-4093-acfe-32811e902860"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.857Z",
+    "event_type": "not_found",
+    "endpoint": "/.env",
+    "status_code": 404,
+    "request_id": "e6e05d25-5f24-4719-aaf4-097f62ca7ffb"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.868Z",
+    "event_type": "not_found",
+    "endpoint": "/backup.zip",
+    "status_code": 404,
+    "request_id": "8f9b1d1b-c3e8-4372-beb2-06209ccf6deb"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.873Z",
+    "event_type": "not_found",
+    "endpoint": "/config",
+    "status_code": 404,
+    "request_id": "dba7ddf6-c7bf-49c0-b9c6-f875ec785801"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.885Z",
+    "event_type": "not_found",
+    "endpoint": "/phpmyadmin",
+    "status_code": 404,
+    "request_id": "6603c18e-9685-4877-a9f9-d469793de7b6"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.890Z",
+    "event_type": "not_found",
+    "endpoint": "/wp-login.php",
+    "status_code": 404,
+    "request_id": "61758b5b-ca11-4f05-be7a-312a1410d1d4"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.902Z",
+    "event_type": "not_found",
+    "endpoint": "/.git/config",
+    "status_code": 404,
+    "request_id": "b08dd14d-d2f2-4437-b83b-9a1e6ba5651c"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.925Z",
+    "event_type": "not_found",
+    "endpoint": "/server-status",
+    "status_code": 404,
+    "request_id": "e6dd7e88-4854-4dc1-aaf3-400890f14a80"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.930Z",
+    "event_type": "not_found",
+    "endpoint": "/api",
+    "status_code": 404,
+    "request_id": "7c70a618-8805-4b9c-a2aa-cb568811e845"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.944Z",
+    "event_type": "not_found",
+    "endpoint": "/uploads",
+    "status_code": 404,
+    "request_id": "2539b0d0-10e6-4513-97d1-7514c8d46636"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.960Z",
+    "event_type": "not_found",
+    "endpoint": "/old",
+    "status_code": 404,
+    "request_id": "0e5bf964-2e44-4051-b5b4-1384c72afa20"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.979Z",
+    "event_type": "not_found",
+    "endpoint": "/test",
+    "status_code": 404,
+    "request_id": "38fcdef6-bf16-4b27-8aa0-dda882834691"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:29.983Z",
+    "event_type": "not_found",
+    "endpoint": "/hidden",
+    "status_code": 404,
+    "request_id": "6adfc9a6-d91c-418f-bea0-21a75e41ee1a"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:07:30.306Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:07:30.325Z",
+    "method": "GET",
+    "path": "/kb/view?doc=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:30.338Z",
+    "method": "GET",
+    "path": "/kb/view?doc=..%2f..%2f..%2f..%2fetc%2fpasswd",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:30.354Z",
+    "method": "GET",
+    "path": "/admin.php",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.370Z",
+    "method": "GET",
+    "path": "/.env",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.371Z",
+    "method": "GET",
+    "path": "/backup.zip",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.385Z",
+    "method": "GET",
+    "path": "/config",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.385Z",
+    "method": "GET",
+    "path": "/phpmyadmin",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.402Z",
+    "method": "GET",
+    "path": "/wp-login.php",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.402Z",
+    "method": "GET",
+    "path": "/.git/config",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.417Z",
+    "method": "GET",
+    "path": "/server-status",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.441Z",
+    "method": "GET",
+    "path": "/api",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.443Z",
+    "method": "GET",
+    "path": "/uploads",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.457Z",
+    "method": "GET",
+    "path": "/old",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.474Z",
+    "method": "GET",
+    "path": "/test",
+    "status": 404
+   },
+   {
+    "t": "2026-11-05T10:07:30.490Z",
+    "method": "GET",
+    "path": "/hidden",
+    "status": 404
+   }
+  ],
+  "expected": [
+   "100210",
+   "100302",
+   "100303"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100210",
+    "level": 10,
+    "description": "SentinelX: tentative de traversée de chemin (/kb/view) depuis 203.0.113.13",
+    "endpoint": "/kb/view",
+    "request_id": "cdd403e9-367c-4473-971e-8fdf8a73266a",
+    "t_log": "2026-11-05T10:07:29.820Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.838,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100210",
+    "level": 10,
+    "description": "SentinelX: tentative de traversée de chemin (/kb/view) depuis 203.0.113.13",
+    "endpoint": "/kb/view",
+    "request_id": "16489805-2a2b-4447-ba66-f2491c3deeb9",
+    "t_log": "2026-11-05T10:07:29.836Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.822,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/admin.php) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/admin.php",
+    "request_id": "12b09895-d032-4093-acfe-32811e902860",
+    "t_log": "2026-11-05T10:07:29.852Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.806,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/.env) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/.env",
+    "request_id": "e6e05d25-5f24-4719-aaf4-097f62ca7ffb",
+    "t_log": "2026-11-05T10:07:29.857Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.801,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/backup.zip) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/backup.zip",
+    "request_id": "8f9b1d1b-c3e8-4372-beb2-06209ccf6deb",
+    "t_log": "2026-11-05T10:07:29.868Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.79,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/config) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/config",
+    "request_id": "dba7ddf6-c7bf-49c0-b9c6-f875ec785801",
+    "t_log": "2026-11-05T10:07:29.873Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.785,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/phpmyadmin) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/phpmyadmin",
+    "request_id": "6603c18e-9685-4877-a9f9-d469793de7b6",
+    "t_log": "2026-11-05T10:07:29.885Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.773,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/wp-login.php) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/wp-login.php",
+    "request_id": "61758b5b-ca11-4f05-be7a-312a1410d1d4",
+    "t_log": "2026-11-05T10:07:29.890Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.768,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/.git/config) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/.git/config",
+    "request_id": "b08dd14d-d2f2-4437-b83b-9a1e6ba5651c",
+    "t_log": "2026-11-05T10:07:29.902Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.756,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/server-status) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/server-status",
+    "request_id": "e6dd7e88-4854-4dc1-aaf3-400890f14a80",
+    "t_log": "2026-11-05T10:07:29.925Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.733,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/api) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/api",
+    "request_id": "7c70a618-8805-4b9c-a2aa-cb568811e845",
+    "t_log": "2026-11-05T10:07:29.930Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.728,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/uploads) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/uploads",
+    "request_id": "2539b0d0-10e6-4513-97d1-7514c8d46636",
+    "t_log": "2026-11-05T10:07:29.944Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.714,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100303",
+    "level": 10,
+    "description": "SentinelX: énumération de chemins par un outil de scan depuis 203.0.113.13 (10 not_found en 30 s)",
+    "endpoint": "/old",
+    "request_id": "0e5bf964-2e44-4051-b5b4-1384c72afa20",
+    "t_log": "2026-11-05T10:07:29.960Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.698,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100303",
+    "level": 10,
+    "description": "SentinelX: énumération de chemins par un outil de scan depuis 203.0.113.13 (10 not_found en 30 s)",
+    "endpoint": "/test",
+    "request_id": "38fcdef6-bf16-4b27-8aa0-dda882834691",
+    "t_log": "2026-11-05T10:07:29.979Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.679,
+    "dwell_time_s": 0.854
+   },
+   {
+    "rule": "100302",
+    "level": 8,
+    "description": "SentinelX: ressource introuvable (/hidden) demandée par un outil de scan depuis 203.0.113.13",
+    "endpoint": "/hidden",
+    "request_id": "6adfc9a6-d91c-418f-bea0-21a75e41ee1a",
+    "t_log": "2026-11-05T10:07:29.983Z",
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "detection_latency_s": 0.675,
+    "dwell_time_s": 0.854
+   }
+  ],
+  "first_alert_by_rule": {
+   "100210": {
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "dwell_time_s": 0.854,
+    "detection_latency_s": 0.838
+   },
+   "100302": {
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "dwell_time_s": 0.854,
+    "detection_latency_s": 0.806
+   },
+   "100303": {
+    "t_alerte": "2026-11-05T10:07:30.658+0000",
+    "dwell_time_s": 0.854,
+    "detection_latency_s": 0.698
+   }
+  },
+  "auth": false
+ },
+ {
+  "scenario": "RB-04",
+  "source_ip": "203.0.113.14",
+  "user_agent": "SentinelX-RB04/1.0",
+  "t_debut": "2026-11-05T10:07:52.803Z",
+  "t_debut_hote": "2026-11-05T10:07:53.548Z",
+  "t_fin_hote": "2026-11-05T10:07:53.689Z",
+  "decalage_horloge_vm_hote_s": -0.745,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:07:52.803Z",
+    "event_type": "auth_success",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "f4916b02-e559-49a9-8cc5-346a7139c45c"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.824Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/1/export",
+    "status_code": 200,
+    "request_id": "f7afded3-f3db-4d72-8d8e-0a114880f726"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.840Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/3/export",
+    "status_code": 200,
+    "request_id": "5b315596-9fc7-4e32-8218-1a374d571e67"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.856Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/5/export",
+    "status_code": 200,
+    "request_id": "55a6739b-0901-480a-9731-17ef5555bf82"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.877Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/7/export",
+    "status_code": 200,
+    "request_id": "64f3ddac-bf95-47dc-aa44-90f6b93df28a"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.882Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/8/export",
+    "status_code": 200,
+    "request_id": "dbbd9840-7e0c-49f5-b88e-eae25bdc67c1"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.911Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/9/export",
+    "status_code": 200,
+    "request_id": "10b43e25-0930-4d4a-bb7f-6919aea4b50c"
+   },
+   {
+    "timestamp": "2026-11-05T10:07:52.927Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/11/export",
+    "status_code": 200,
+    "request_id": "9f28a34e-56c7-4816-8ce0-dbc30a8c20c0"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:07:53.548Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:07:53.571Z",
+    "method": "GET",
+    "path": "/tickets/1/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.589Z",
+    "method": "GET",
+    "path": "/tickets/3/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.604Z",
+    "method": "GET",
+    "path": "/tickets/5/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.620Z",
+    "method": "GET",
+    "path": "/tickets/7/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.640Z",
+    "method": "GET",
+    "path": "/tickets/8/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.646Z",
+    "method": "GET",
+    "path": "/tickets/9/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:07:53.674Z",
+    "method": "GET",
+    "path": "/tickets/11/export",
+    "status": 200
+   }
+  ],
+  "expected": [
+   "100400",
+   "100403"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100403",
+    "level": 10,
+    "description": "SentinelX: exports en rafale de tickets d'autrui depuis 203.0.113.14 (exfiltration probable)",
+    "endpoint": "/tickets/3/export",
+    "request_id": "5b315596-9fc7-4e32-8218-1a374d571e67",
+    "t_log": "2026-11-05T10:07:52.840Z",
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "detection_latency_s": 0.469,
+    "dwell_time_s": 0.506
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 5 d'un autre utilisateur par jdupont depuis 203.0.113.14 (IDOR)",
+    "endpoint": "/tickets/5/export",
+    "request_id": "55a6739b-0901-480a-9731-17ef5555bf82",
+    "t_log": "2026-11-05T10:07:52.856Z",
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "detection_latency_s": 0.453,
+    "dwell_time_s": 0.506
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 7 d'un autre utilisateur par jdupont depuis 203.0.113.14 (IDOR)",
+    "endpoint": "/tickets/7/export",
+    "request_id": "64f3ddac-bf95-47dc-aa44-90f6b93df28a",
+    "t_log": "2026-11-05T10:07:52.877Z",
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "detection_latency_s": 0.432,
+    "dwell_time_s": 0.506
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 9 d'un autre utilisateur par jdupont depuis 203.0.113.14 (IDOR)",
+    "endpoint": "/tickets/9/export",
+    "request_id": "10b43e25-0930-4d4a-bb7f-6919aea4b50c",
+    "t_log": "2026-11-05T10:07:52.911Z",
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "detection_latency_s": 0.398,
+    "dwell_time_s": 0.506
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 11 d'un autre utilisateur par jdupont depuis 203.0.113.14 (IDOR)",
+    "endpoint": "/tickets/11/export",
+    "request_id": "9f28a34e-56c7-4816-8ce0-dbc30a8c20c0",
+    "t_log": "2026-11-05T10:07:52.927Z",
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "detection_latency_s": 0.382,
+    "dwell_time_s": 0.506
+   }
+  ],
+  "first_alert_by_rule": {
+   "100403": {
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "dwell_time_s": 0.506,
+    "detection_latency_s": 0.469
+   },
+   "100400": {
+    "t_alerte": "2026-11-05T10:07:53.309+0000",
+    "dwell_time_s": 0.506,
+    "detection_latency_s": 0.453
+   }
+  },
+  "auth": false
+ },
+ {
+  "scenario": "RB-05",
+  "source_ip": "203.0.113.15",
+  "user_agent": "SentinelX-RB05/1.0",
+  "t_debut": "2026-11-05T10:08:08.414Z",
+  "t_debut_hote": "2026-11-05T10:08:08.463Z",
+  "t_fin_hote": "2026-11-05T10:08:08.631Z",
+  "decalage_horloge_vm_hote_s": -0.049,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:08:08.414Z",
+    "event_type": "auth_success",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "c325887b-55bb-471f-8ed9-2ec5233f4a3d"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:08.425Z",
+    "event_type": "admin_fetch",
+    "endpoint": "/admin/fetch",
+    "status_code": 200,
+    "request_id": "b6125840-8e6d-4cd2-87a7-85a869f35a85"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:08.450Z",
+    "event_type": "admin_fetch",
+    "endpoint": "/admin/fetch",
+    "status_code": 200,
+    "request_id": "f74a2d42-7c38-4beb-a144-bccd10d4567d"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:08.455Z",
+    "event_type": "admin_fetch",
+    "endpoint": "/admin/fetch",
+    "status_code": 200,
+    "request_id": "553ab4ac-908d-47af-a4f2-47f07de60e20"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:08.564Z",
+    "event_type": "admin_fetch",
+    "endpoint": "/admin/fetch",
+    "status_code": 200,
+    "request_id": "16a277a8-05ff-4818-bbb2-20d3052be83a"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:08:08.463Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:08.489Z",
+    "method": "POST",
+    "path": "/admin/fetch",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:08.501Z",
+    "method": "POST",
+    "path": "/admin/fetch",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:08.526Z",
+    "method": "POST",
+    "path": "/admin/fetch",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:08.530Z",
+    "method": "POST",
+    "path": "/admin/fetch",
+    "status": 200
+   }
+  ],
+  "expected": [
+   "100401"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100401",
+    "level": 10,
+    "description": "SentinelX: SSRF probable, requête serveur vers une cible interne par admin depuis 203.0.113.15",
+    "endpoint": "/admin/fetch",
+    "request_id": "b6125840-8e6d-4cd2-87a7-85a869f35a85",
+    "t_log": "2026-11-05T10:08:08.425Z",
+    "t_alerte": "2026-11-05T10:08:09.322+0000",
+    "detection_latency_s": 0.897,
+    "dwell_time_s": 0.908
+   },
+   {
+    "rule": "100401",
+    "level": 10,
+    "description": "SentinelX: SSRF probable, requête serveur vers une cible interne par admin depuis 203.0.113.15",
+    "endpoint": "/admin/fetch",
+    "request_id": "f74a2d42-7c38-4beb-a144-bccd10d4567d",
+    "t_log": "2026-11-05T10:08:08.450Z",
+    "t_alerte": "2026-11-05T10:08:09.322+0000",
+    "detection_latency_s": 0.872,
+    "dwell_time_s": 0.908
+   },
+   {
+    "rule": "100401",
+    "level": 10,
+    "description": "SentinelX: SSRF probable, requête serveur vers une cible interne par admin depuis 203.0.113.15",
+    "endpoint": "/admin/fetch",
+    "request_id": "553ab4ac-908d-47af-a4f2-47f07de60e20",
+    "t_log": "2026-11-05T10:08:08.455Z",
+    "t_alerte": "2026-11-05T10:08:09.322+0000",
+    "detection_latency_s": 0.867,
+    "dwell_time_s": 0.908
+   }
+  ],
+  "first_alert_by_rule": {
+   "100401": {
+    "t_alerte": "2026-11-05T10:08:09.322+0000",
+    "dwell_time_s": 0.908,
+    "detection_latency_s": 0.897
+   }
+  },
+  "auth": false
+ },
+ {
+  "scenario": "RB-06",
+  "source_ip": "203.0.113.16",
+  "user_agent": "SentinelX-RB06/1.0",
+  "t_debut": "2026-11-05T10:08:33.577Z",
+  "t_debut_hote": "2026-11-05T10:08:33.763Z",
+  "t_fin_hote": "2026-11-05T10:08:41.001Z",
+  "decalage_horloge_vm_hote_s": -0.186,
+  "app_events": [
+   {
+    "timestamp": "2026-11-05T10:08:33.577Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "68f9b44b-992e-4725-abcb-9753b9353e38"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:34.649Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "f4df4822-5c2a-4e43-9cf6-a5b59d5cf404"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:35.707Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "b4053998-349c-46aa-865a-5498ebacb3c2"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:36.778Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "84c57014-90db-4806-ad02-02ea74d62a4d"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:37.836Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "53a7b6b4-fbe2-4301-ab2b-4d67e0c3ac12"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:38.891Z",
+    "event_type": "auth_failure",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "8cdfc818-37b5-4c9f-8919-32308ae12b01"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:39.961Z",
+    "event_type": "auth_success",
+    "endpoint": "/login",
+    "status_code": 302,
+    "request_id": "cae8f850-84da-480d-bee5-4f1bdf70aafd"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.037Z",
+    "event_type": "dashboard_view",
+    "endpoint": "/dashboard",
+    "status_code": 200,
+    "request_id": "f2c5d14d-a7ed-47fb-acf2-0cf1b8578bbf"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.053Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/3/export",
+    "status_code": 200,
+    "request_id": "c3bdd0e1-cba6-4a42-9f69-c283fb8b906a"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.059Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/5/export",
+    "status_code": 200,
+    "request_id": "83d3f06e-d58e-479e-ba54-4cc1b70ce8c5"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.065Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/7/export",
+    "status_code": 200,
+    "request_id": "af55ab76-c7fc-4b8e-8789-644dab3b30bf"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.091Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/8/export",
+    "status_code": 200,
+    "request_id": "105d9418-a301-45d3-9a3d-68d354420d09"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.097Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/9/export",
+    "status_code": 200,
+    "request_id": "f54f28be-8e47-4bfd-9ae7-a09d56171cb8"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.101Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/11/export",
+    "status_code": 200,
+    "request_id": "89ce3c77-3fc0-4615-b04d-34a77714c4f9"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.108Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/12/export",
+    "status_code": 200,
+    "request_id": "79e430e2-a150-492b-83ab-bbcc6985847a"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.114Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/13/export",
+    "status_code": 200,
+    "request_id": "bc1e2f4f-12e1-4e26-b448-67ac89dee5a4"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.138Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/14/export",
+    "status_code": 200,
+    "request_id": "17bc7048-5fdf-49f5-848d-5a9f37b3878e"
+   },
+   {
+    "timestamp": "2026-11-05T10:08:41.154Z",
+    "event_type": "ticket_export",
+    "endpoint": "/tickets/15/export",
+    "status_code": 200,
+    "request_id": "a96023f3-ad16-4b58-b5a3-a7d8efa65f9a"
+   }
+  ],
+  "requests": [
+   {
+    "t": "2026-11-05T10:08:33.763Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:34.791Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:35.810Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:36.817Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:37.835Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:38.842Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:39.846Z",
+    "method": "POST",
+    "path": "/login",
+    "status": 302
+   },
+   {
+    "t": "2026-11-05T10:08:40.865Z",
+    "method": "GET",
+    "path": "/dashboard",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.890Z",
+    "method": "GET",
+    "path": "/tickets/3/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.905Z",
+    "method": "GET",
+    "path": "/tickets/5/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.910Z",
+    "method": "GET",
+    "path": "/tickets/7/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.916Z",
+    "method": "GET",
+    "path": "/tickets/8/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.941Z",
+    "method": "GET",
+    "path": "/tickets/9/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.946Z",
+    "method": "GET",
+    "path": "/tickets/11/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.951Z",
+    "method": "GET",
+    "path": "/tickets/12/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.956Z",
+    "method": "GET",
+    "path": "/tickets/13/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.961Z",
+    "method": "GET",
+    "path": "/tickets/14/export",
+    "status": 200
+   },
+   {
+    "t": "2026-11-05T10:08:40.985Z",
+    "method": "GET",
+    "path": "/tickets/15/export",
+    "status": 200
+   }
+  ],
+  "expected": [
+   "100101",
+   "100103",
+   "100400",
+   "100403"
+  ],
+  "missing": [],
+  "alerts": [
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.16 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "68f9b44b-992e-4725-abcb-9753b9353e38",
+    "t_log": "2026-11-05T10:08:33.577Z",
+    "t_alerte": "2026-11-05T10:08:34.004+0000",
+    "detection_latency_s": 0.427,
+    "dwell_time_s": 0.427
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.16 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "f4df4822-5c2a-4e43-9cf6-a5b59d5cf404",
+    "t_log": "2026-11-05T10:08:34.649Z",
+    "t_alerte": "2026-11-05T10:08:34.970+0000",
+    "detection_latency_s": 0.321,
+    "dwell_time_s": 1.393
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.16 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "b4053998-349c-46aa-865a-5498ebacb3c2",
+    "t_log": "2026-11-05T10:08:35.707Z",
+    "t_alerte": "2026-11-05T10:08:36.009+0000",
+    "detection_latency_s": 0.302,
+    "dwell_time_s": 2.432
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.16 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "84c57014-90db-4806-ad02-02ea74d62a4d",
+    "t_log": "2026-11-05T10:08:36.778Z",
+    "t_alerte": "2026-11-05T10:08:36.974+0000",
+    "detection_latency_s": 0.196,
+    "dwell_time_s": 3.397
+   },
+   {
+    "rule": "100101",
+    "level": 10,
+    "description": "SentinelX: brute force d'authentification depuis 203.0.113.16 (5 échecs en 60 s)",
+    "endpoint": "/login",
+    "request_id": "53a7b6b4-fbe2-4301-ab2b-4d67e0c3ac12",
+    "t_log": "2026-11-05T10:08:37.836Z",
+    "t_alerte": "2026-11-05T10:08:38.009+0000",
+    "detection_latency_s": 0.173,
+    "dwell_time_s": 4.432
+   },
+   {
+    "rule": "100100",
+    "level": 7,
+    "description": "SentinelX: échec d'authentification depuis 203.0.113.16 (Login failed: invalid_password)",
+    "endpoint": "/login",
+    "request_id": "8cdfc818-37b5-4c9f-8919-32308ae12b01",
+    "t_log": "2026-11-05T10:08:38.891Z",
+    "t_alerte": "2026-11-05T10:08:38.974+0000",
+    "detection_latency_s": 0.083,
+    "dwell_time_s": 5.397
+   },
+   {
+    "rule": "100103",
+    "level": 12,
+    "description": "SentinelX: connexion réussie après brute force depuis 203.0.113.16 (compte probablement compromis)",
+    "endpoint": "/login",
+    "request_id": "cae8f850-84da-480d-bee5-4f1bdf70aafd",
+    "t_log": "2026-11-05T10:08:39.961Z",
+    "t_alerte": "2026-11-05T10:08:40.009+0000",
+    "detection_latency_s": 0.048,
+    "dwell_time_s": 6.432
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 3 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/3/export",
+    "request_id": "c3bdd0e1-cba6-4a42-9f69-c283fb8b906a",
+    "t_log": "2026-11-05T10:08:41.053Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.957,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 5 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/5/export",
+    "request_id": "83d3f06e-d58e-479e-ba54-4cc1b70ce8c5",
+    "t_log": "2026-11-05T10:08:41.059Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.951,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 7 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/7/export",
+    "request_id": "af55ab76-c7fc-4b8e-8789-644dab3b30bf",
+    "t_log": "2026-11-05T10:08:41.065Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.945,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 8 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/8/export",
+    "request_id": "105d9418-a301-45d3-9a3d-68d354420d09",
+    "t_log": "2026-11-05T10:08:41.091Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.919,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100403",
+    "level": 10,
+    "description": "SentinelX: exports en rafale de tickets d'autrui depuis 203.0.113.16 (exfiltration probable)",
+    "endpoint": "/tickets/9/export",
+    "request_id": "f54f28be-8e47-4bfd-9ae7-a09d56171cb8",
+    "t_log": "2026-11-05T10:08:41.097Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.913,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 11 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/11/export",
+    "request_id": "89ce3c77-3fc0-4615-b04d-34a77714c4f9",
+    "t_log": "2026-11-05T10:08:41.101Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.909,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 12 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/12/export",
+    "request_id": "79e430e2-a150-492b-83ab-bbcc6985847a",
+    "t_log": "2026-11-05T10:08:41.108Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.902,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 13 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/13/export",
+    "request_id": "bc1e2f4f-12e1-4e26-b448-67ac89dee5a4",
+    "t_log": "2026-11-05T10:08:41.114Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.896,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100403",
+    "level": 10,
+    "description": "SentinelX: exports en rafale de tickets d'autrui depuis 203.0.113.16 (exfiltration probable)",
+    "endpoint": "/tickets/14/export",
+    "request_id": "17bc7048-5fdf-49f5-848d-5a9f37b3878e",
+    "t_log": "2026-11-05T10:08:41.138Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.872,
+    "dwell_time_s": 8.433
+   },
+   {
+    "rule": "100400",
+    "level": 7,
+    "description": "SentinelX: export du ticket 15 d'un autre utilisateur par admin depuis 203.0.113.16 (IDOR)",
+    "endpoint": "/tickets/15/export",
+    "request_id": "a96023f3-ad16-4b58-b5a3-a7d8efa65f9a",
+    "t_log": "2026-11-05T10:08:41.154Z",
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "detection_latency_s": 0.856,
+    "dwell_time_s": 8.433
+   }
+  ],
+  "first_alert_by_rule": {
+   "100100": {
+    "t_alerte": "2026-11-05T10:08:34.004+0000",
+    "dwell_time_s": 0.427,
+    "detection_latency_s": 0.427
+   },
+   "100101": {
+    "t_alerte": "2026-11-05T10:08:38.009+0000",
+    "dwell_time_s": 4.432,
+    "detection_latency_s": 0.173
+   },
+   "100103": {
+    "t_alerte": "2026-11-05T10:08:40.009+0000",
+    "dwell_time_s": 6.432,
+    "detection_latency_s": 0.048
+   },
+   "100400": {
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "dwell_time_s": 8.433,
+    "detection_latency_s": 0.957
+   },
+   "100403": {
+    "t_alerte": "2026-11-05T10:08:42.010+0000",
+    "dwell_time_s": 8.433,
+    "detection_latency_s": 0.913
+   }
+  },
+  "auth": true
+ }
+]
